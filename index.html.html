@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Slides</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* Slides */
+.slide {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+/* Images */
+img {
+    max-width: 300px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+/* Button */
+.btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: pink;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Slide 3 Background */
+.slide3 {
+    background: url('https://images.unsplash.com/photo-1526045612212-70caf35c14df') no-repeat center/cover;
+}
+
+/* Text */
+.text-box {
+    max-width: 80%;
+    font-size: 18px;
+    line-height: 1.5;
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* ❤️ Hearts animation */
+.heart {
+    position: absolute;
+    bottom: 0;
+    color: pink;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio autoplay loop>
+    <source src="your-music.mp3" type="audio/mp3">
+</audio>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+    <img src="cat1.png">
+    <div class="text-box">
+        baby your mine bs itna pata hai.
+    </div>
+    <button class="btn" onclick="nextSlide(2)">OK</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+    <img src="cat2.png">
+    <div class="text-box">
+        ab maaf kar do I'm yours for forever and you are mine. 💍
+    </div>
+    <button class="btn" onclick="nextSlide(3)">OK</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide slide3" id="slide3">
+    <div class="text-box">
+        baby aapko pata hai? abhi aap ho aur past ka aapko sab pata hai. 
+        aapse kuch nhi chupa hai. abhi present me aap ho aapse farak padhta hai.🥺 <br><br>
+        i love you my love my little world 🌎
+    </div>
+    <button class="btn">I love you to my hubby ❤️</button>
+</div>
+
+<script>
+// Slide switch
+function nextSlide(n) {
+    document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+    document.getElementById('slide' + n).classList.add('active');
+}
+
+// ❤️ Create hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
